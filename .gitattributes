@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.apk  binary
+*.aab  binary
+*.dex  binary
+*.jar  binary
+*.so   binary
+*.zip  binary
+*.mp4  binary
+*.wav  binary
+*.ttf  binary
+*.otf  binary
+
+docs/** linguist-documentation

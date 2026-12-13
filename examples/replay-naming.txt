@@ -1,0 +1,24 @@
+响应归档命名示例（replay/ 目录）
+=================================
+
+文件名格式：
+    {HHMMSS}_{host}{path}~{status}.resp      线路原字节
+    {HHMMSS}_{host}{path}~{status}.plain     解出来的明文（只有套了信封的响应才有）
+    {HHMMSS}_{host}{path}~{status}.hdrs      那一次的响应头
+    {HHMMSS}_{host}{path}~req                请求侧原字节
+    {HHMMSS}_{host}{path}~req.plain          请求侧明文
+
+替换规则：
+    path 里的 "/" 写成 "~"，"?" 写成 "_"，整串截到 120 字符。
+
+合成示例（下面这些文件不存在，仅说明形状）：
+
+    120000_example-api.invalid~p~login~200.resp
+    120000_example-api.invalid~p~login~200.plain
+    120000_example-api.invalid~p~login~200.hdrs
+    120100_example-api.invalid~p~items~req.plain
+
+取用规则：
+    - 同一 host+path 取 mtime 最新的 2xx；不按文件名里的 HHMMSS 排序。
+    - query 两侧剥掉再配；前缀截断点必须带 "=" 才算 query。
+    - .plain 是否存在本身是判据：没有信封的响应不能套信封发出去。

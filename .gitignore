@@ -1,0 +1,84 @@
+# ---------------------------------------------------------------------------
+# pydorica_server — never commit runtime data, credentials or build artifacts.
+# 本仓库只收录源码与文档：任何游戏资源、抓包归档、证书私钥、玩家存档与
+# 运行日志都不进入版本库。
+# ---------------------------------------------------------------------------
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Runtime data (game resources / captures / player state) ----------------
+data/
+runtime/
+state/
+state.json
+state.json.*
+gap_*.json
+requests*.jsonl
+*.jsonl
+*.resp
+*.plain
+*.ab
+*.dialog
+*.bson
+*.zip
+*.mp4
+*.wav
+
+# --- Credentials & certificates (只存本地数据根) ---------------------------
+certs/
+envelope.key
+*_hmac.key
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+.env
+.env.*
+
+# --- Logs -------------------------------------------------------------------
+*.log
+logs/
+
+# --- Build outputs ----------------------------------------------------------
+build/
+dist/
+out/
+target/
+*.apk
+*.aab
+*.dex
+*.jar
+*.class
+*.so
+*.dll
+
+# --- Tooling / editor / OS --------------------------------------------------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local workspace notes (private) ----------------------------------------
+_recon/
+TODO.local.md
+*.local.md
+*.local.json
+
+# uv 的锁文件按机器环境生成（镜像/平台不同），不入库
+uv.lock

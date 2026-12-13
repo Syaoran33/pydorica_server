@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydorica-server"
+version = "0.1.0"
+description = "Self-hosted private server stack for a discontinued mobile game client: offline CDN, account replay, and stateful business API."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Syaoran33" }]
+keywords = ["game-preservation", "reverse-engineering", "fastapi", "private-server"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "cryptography>=44.0",
+    "fastapi>=0.115",
+    "pycryptodome>=3.20",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+pydorica-server = "pydorica_server.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Syaoran33/pydorica_server"
+Issues = "https://github.com/Syaoran33/pydorica_server/issues"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydorica_server"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["_recon", "android"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "preserve"
