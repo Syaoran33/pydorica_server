@@ -5,6 +5,7 @@
 
 | 文档 | 内容 |
 |---|---|
+| [`strategy.md`](strategy.md) | 工作方向：静态推导优先、响应分档、差分收敛 |
 | [`architecture.md`](architecture.md) | 四层分工、请求流、设计不变量、非目标 |
 | [`protocol.md`](protocol.md) | 信封、CDN、账号链、业务 API、状态、回放选择 |
 | [`data-layout.md`](data-layout.md) | 数据根逐目录/文件规格，来源、命名、缺失表现 |

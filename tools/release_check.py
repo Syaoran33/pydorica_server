@@ -33,7 +33,7 @@ SKIP_SUFFIX = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".apk", ".aab",
 
 REQUIRED_DOCS = [
     "README.md", "LICENSE", "NOTICE", "CONTRIBUTING.md", "SECURITY.md",
-    "docs/README.md", "docs/architecture.md", "docs/protocol.md",
+    "docs/README.md", "docs/strategy.md", "docs/architecture.md", "docs/protocol.md",
     "docs/data-layout.md", "docs/client.md", "docs/operations.md",
     "docs/reference/endpoints.md", "docs/reference/env-vars.md",
     "docs/reference/modules.md", "docs/reference/legal.md",

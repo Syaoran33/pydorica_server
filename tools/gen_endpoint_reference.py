@@ -10,24 +10,28 @@ from paths import REPO_ROOT
 
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+# 种类 -> (处理路径, 证据档位)。档位见 docs/strategy.md：
+# A=可复算  B=可推导结构  C=不透明需回放  D=服务端语义。
 KIND_DESC = {
-    "plain": "原字节回放（账号/认证/资讯层）",
-    "envelope": "信封响应回放（归档明文重签）",
-    "self": "登录文档 + 状态覆盖层现拼",
-    "ack204": "204 空体",
-    "quest": "出击一族现算（读写状态）",
-    "donate": "公会捐献",
-    "buy": "商店购买",
-    "tutorial": "教程标记",
-    "info": "玩家信息更新",
-    "salvage": "卖/换素材",
-    "heroops": "英雄成长",
-    "punch": "签到卡",
-    "missions": "任务列表",
-    "mission": "任务领奖",
-    "guild": "公会建筑读",
-    "guildclaim": "公会建筑领奖",
-    "sweep": "扫荡",
+    "plain": ("账号/认证/资讯层，原字节回放", "C"),
+    "envelope": ("归档明文重签", "B"),
+    "self": ("登录文档 + 状态覆盖层现拼", "A"),
+    "state": ("自动战斗偏好：读状态、写覆盖层", "A"),
+    "ack204": ("204 空体", "A"),
+    "quest": ("出击一族现算（读写状态）", "D"),
+    "donate": ("公会捐献", "D"),
+    "buy": ("商店购买", "D"),
+    "tutorial": ("教程标记", "D"),
+    "info": ("玩家信息更新", "D"),
+    "salvage": ("卖/换素材", "D"),
+    "heroops": ("英雄成长", "D"),
+    "punch": ("签到卡", "D"),
+    "missions": ("任务列表", "B"),
+    "mission": ("任务领奖", "D"),
+    "guild": ("公会建筑读", "B"),
+    "guildclaim": ("公会建筑领奖", "D"),
+    "sweep": ("扫荡", "D"),
+    "hero": ("英雄信息更新", "D"),
 }
 
 
@@ -64,15 +68,21 @@ def main() -> int:
         "# 端点表\n\n",
         "本页由 `tools/gen_endpoint_reference.py` 从 `api._TABLE` 生成；条数以代码为准。\n",
         "主机名用占位符：`<CDN>`、`<BUCKET>`、`<API>`、`<ACCOUNT>`、`<AUTH>`、`<NEWS>`、`<ALIAS>`。\n\n",
-        "## 种类\n\n| 种类 | 含义 |\n|---|---|\n",
+        "档位定义见 [`../strategy.md`](../strategy.md)：A=可复算、B=可推导结构、"
+        "C=不透明需回放、D=服务端语义。\n\n",
+        "## 种类\n\n| 种类 | 处理路径 | 档位 |\n|---|---|---|\n",
     ]
     for kind in kinds:
-        lines.append(f"| `{kind}` | {KIND_DESC.get(kind, '见代码')} |\n")
-    lines.append("\n## 表\n\n| 主机 | 路径 | 种类 |\n|---|---|---|\n")
+        desc, tier = KIND_DESC.get(kind, ("见代码", "B"))
+        lines.append(f"| `{kind}` | {desc} | {tier} |\n")
+    lines.append("\n## 表\n\n| 主机 | 路径 | 种类 | 档位 |\n|---|---|---|---|\n")
     for host, path, kind in rows:
-        lines.append(f"| `{host}` | `{path}` | `{kind}` |\n")
+        tier = KIND_DESC.get(kind, ("", "B"))[1]
+        lines.append(f"| `{host}` | `{path}` | `{kind}` | {tier} |\n")
     lines.append(
-        "\n## 表外路径\n\n未登记的路径返回 404，并在 `state/gap_404.json` 记一行；只记不转。\n"
+        "\n## 表外路径\n\n"
+        "读端点默认尝试合成 B 档响应；写端点与安全敏感路径返回 404，"
+        "并在 `state/gap_404.json` 记一行；只记不转。\n"
     )
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("".join(lines), encoding="utf-8")
