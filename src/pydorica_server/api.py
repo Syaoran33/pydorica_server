@@ -9,7 +9,7 @@ import time
 from . import (asseturl, buy, building, chapters, config, donate, envelope, events, gashadetail,
                gashapool, guildcheck, heroops, mail, missions, notificationget, notifications,
                playerinfo, pointevents, punch, quest, salvage, serverlist, snapshots, state, sweep,
-               tutorial)
+               synthesize, tutorial)
 from .imperium import Hit
 
 API_H = {
@@ -359,6 +359,13 @@ def serve(host: str, path: str, body: bytes = b"", now: int | None = None) -> Hi
         gcheck_fallback = " gcheck?缺料"
     snap = snapshots.find(host, path)
     if snap is None:
+        # B 档：读端点在归档缺失时先按配置表合成结构，让客户端继续走下去。
+        # 写端点与账号/认证层不在这里合成。
+        if kind == "envelope":
+            made = synthesize.render(path)
+            if made is not None:
+                made = state.merge(path, made)
+                return Hit(f"<synthetic {path}>", envelope.seal(made), headers | AES)
         return None
     if kind == "envelope":
         base = snap.plain
