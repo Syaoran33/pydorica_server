@@ -73,7 +73,11 @@ def _chapters() -> bytes | None:
 # 这些列名来自客户端响应形状；缺列时给空串/0，不猜语义。
 _CHAPTER_KEYS = ("id", "category", "group", "name", "title", "titleIsHide",
                  "titleViewType", "timeDisplay", "countDisplay", "mainImage",
-                 "enable", "isLock", "chapterCountId")
+                 "enable", "isLock", "order", "dailyCount", "rewardGroupType",
+                 "rewardGroupId", "visibleCondition", "param1", "unlockCondition",
+                 "param2", "unlockText", "progress", "volume", "isShowCountdown",
+                 "dropGroupID", "dummyQuestCount", "isDiligentEnable",
+                 "chapterCountId", "battlefieldId", "mainImageType", "mainImageIcons")
 _COUNT_KEYS = ("regainType", "regainValue", "untilRegain", "current", "max",
                "itemIcon", "name", "price", "price2")
 _EVENT_KEYS = ("category", "effectValue", "beginTime", "endTime",
@@ -101,11 +105,66 @@ def _banners() -> bytes | None:
     return _dump({"data": {"banners": []}})
 
 
+def _triggers() -> bytes | None:
+    return _dump({"data": {"ids": []}})
+
+
+def _achievements() -> bytes | None:
+    g = _tables()
+    if "AdventureAchievements" not in g:
+        return None
+    pack = {}
+    for r in g["AdventureAchievements"]:
+        pack[str(r["id"])] = {"id": str(r["id"]), "current": 0, "target": 0,
+                              "status": 0, "createdAt": 0, "unlockedAt": 0, "updatedAt": 0}
+    return _dump({"data": {"achievementPack": pack}})
+
+
+def _refundable() -> bytes | None:
+    return _dump({"data": {"refundableSkillIds": {}}})
+
+
+def _ly_button() -> bytes | None:
+    return _dump({"data": {"state": False, "url": "", "welfareText": ""}})
+
+
+def _chapter() -> bytes | None:
+    g = _tables()
+    if "Quests" not in g:
+        return None
+    rows = []
+    for r in g["Quests"]:
+        if r.get("enable") is not True:
+            continue
+        row = {k: str(r.get(k, "")) if isinstance(r.get(k), str) else r.get(k, "")
+               for k in _CHAPTER_ROW_KEYS if k != "reward"}
+        row["reward"] = {k: 0 for k in ("expPlayer", "expHero", "soul", "coin", "ring")}
+        rows.append(row)
+    return _dump({"data": {
+        "questInfos": rows,
+        "forcedLeaveChapterId": "",
+        "diligent": 0,
+        "diligentUnlockedOrderGroups": [],
+    }})
+
+
+_CHAPTER_ROW_KEYS = ("id", "name", "requireQuestId", "levelId", "sceneId",
+                     "heroLimitId", "questLocation", "subTitle", "chapter",
+                     "displayDropItem", "displayDropText", "recommendLevel",
+                     "questModeIds", "order", "achievementId", "blessGroupId",
+                     "stars", "win", "reward")
+
+
 HANDLERS = {
     "/v2/p/chapters": _chapters,
     "/p/items": _items,
     "/p/config": _config,
     "/p/banners": _banners,
+    "/p/triggers": _triggers,
+    "/p/adv/achievements": _achievements,
+    "/p/refundable/skillIds": _refundable,
+    "/p/ly/button_state": _ly_button,
+    "/p/chapter": _chapter,
 }
 
 
